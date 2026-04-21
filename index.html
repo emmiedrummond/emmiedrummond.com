@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>emmie drummond</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600&family=Fira+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Fira Mono', monospace;
+      background: #27272a;
+      color: #fff;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    header {
+      position: absolute;
+      top: 20px;
+      left: 30px;
+      z-index: 10;
+      font-size: 1rem;
+      letter-spacing: 1px;
+    }
+
+    .message {
+      position: absolute;
+      bottom: 40px;
+      left: 30px;
+      z-index: 10;
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+
+    canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  emmie drummond
+</header>
+
+<div class="message">
+  under construction...
+</div>
+
+<canvas id="weaveCanvas"></canvas>
+
+<script>
+  const canvas = document.getElementById('weaveCanvas');
+  const ctx = canvas.getContext('2d');
+
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+
+  function draw() {
+    resize();
+    const cols = 15;
+    const rows = 3;
+
+    const w = canvas.width / cols;
+    const h = canvas.height / rows;
+
+    ctx.fillStyle = '#eaeaea';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    for (let i = 0; i < cols; i++) {
+      for (let j = 0; j < rows; j++) {
+
+        const x = (i + 0.5) * w;
+        const y = (j + 0.5) * h;
+
+        ctx.strokeStyle = '#000';
+        ctx.lineWidth = 4;
+
+        if ((i + j) % 2 === 0) {
+          ctx.beginPath();
+          ctx.moveTo(x, y - h * 0.3);
+          ctx.lineTo(x, y + h * 0.3);
+          ctx.stroke();
+        } else {
+          ctx.beginPath();
+          ctx.moveTo(x - w * 0.3, y);
+          ctx.lineTo(x + w * 0.3, y);
+          ctx.stroke();
+        }
+      }
+    }
+  }
+
+  window.addEventListener('resize', draw);
+  window.addEventListener('load', draw);
+</script>
+
+</body>
+</html>
